@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Loyalty app">
+  <access>
+    <user>boss</user>
+    <user>loyalty.manager</user>
+  </access>
+  <line label="Status" security="PUBLIC">App sign-up is open to staff only.</line>
+  <line label="Budget" security="RESTRICTED" approved="400000" forecast="390000">£400,000 approved, £390,000 forecast.</line>
+  <line label="Risk" security="RESTRICTED">Two of the five developers leave on 31 January 2027.</line>
+</project>

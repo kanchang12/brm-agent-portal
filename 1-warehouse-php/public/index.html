@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse System</title>
+<link rel="agent-manifest" href="agent-manifest.json">
+<script type="module" src="site.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+ul{list-style:none;margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+body{font:16px/1.5 "Arial Narrow",Arial,sans-serif;background:#f4f1ea;color:#2b2419}
+header{background:#ffc21a;border-bottom:8px solid #2b2419;padding:14px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700}
+main{max-width:920px;margin:32px auto;padding:0 24px}
+h1{font-size:34px;line-height:1.1;margin:0 0 4px}
+#lines{border:2px solid #2b2419;background:#fff;margin:16px 0 32px}
+#lines li{display:grid;grid-template-columns:110px 1fr 100px;gap:16px;padding:14px 16px;border-top:1px solid #b9ad95}
+#lines li:first-child{border-top:0}
+.label{font-weight:700}.tag{text-align:right;color:#7a4204;font-weight:700}
+.locked{background:repeating-linear-gradient(-45deg,#f4f1ea 0 12px,#ebe5d8 12px 24px)}
+form{border-top:2px solid #2b2419;padding-top:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+form h2,form p{flex-basis:100%;margin:8px 0;font-size:18px}
+label{display:grid;font-weight:700}input{padding:9px;border:2px solid #2b2419;background:#fff;min-width:220px}
+button{padding:10px 20px;border:2px solid #2b2419;background:#2b2419;color:#fff;font-weight:700;cursor:pointer}
+footer{max-width:920px;margin:40px auto;padding:0 24px;color:#665a45}
+@media(max-width:600px){#lines li{grid-template-columns:1fr}.tag{text-align:left}}
+</style>
+</head>
+<body>
+<header><span>Warehouse System</span><span>Built in PHP, data in SQL tables</span></header>
+<main>
+<h1>Warehouse rollout</h1>
+<p id="access" role="status">Loading</p>
+<ul id="lines"></ul>
+<form id="login" method="post">
+<h2>Sign in to this system</h2>
+<label>Username <input id="username" autocomplete="username" required placeholder="warehouse.manager"></label>
+<label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button>
+<p id="message" role="status"></p>
+</form>
+</main>
+<footer>Demo system for a made-up company. All data is sample data.</footer>
+</body>
+</html>

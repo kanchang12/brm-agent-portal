@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tills System</title>
+<link rel="agent-manifest" href="agent-manifest.json">
+<script type="module" src="site.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+ul{list-style:none;margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+body{font:16px/1.55 "Courier New",Courier,monospace;background:#dfe9ee;color:#15242c;padding:24px 16px}
+header{text-align:center;max-width:480px;margin:0 auto;background:#fff;padding:28px 28px 12px}
+header strong{display:block;font-size:24px}
+main{max-width:480px;margin:0 auto;background:#fff;padding:12px 28px 28px}
+h1{font-size:20px;text-align:center;margin:0;border-top:2px dashed #15242c;padding-top:16px}
+#access{text-align:center;margin:4px 0 12px}
+#lines li{border-top:1px dashed #6d8490;padding:12px 0;display:grid;grid-template-columns:1fr auto}
+.label{font-weight:700}.text{grid-column:1/-1;grid-row:2}
+.locked{color:#4c606a}
+form{border-top:2px dashed #15242c;margin-top:12px;padding-top:4px;display:grid;gap:12px}
+form h2{font-size:17px;margin:12px 0 0}form p{margin:0}
+label{display:grid}input{padding:9px;border:1px solid #15242c;background:#f3f8fa}
+button{padding:11px;border:0;background:#0b5c8a;color:#fff;font-weight:700;cursor:pointer}
+footer{max-width:480px;margin:16px auto;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<header><strong>Tills System</strong>Built in Python Flask<br>data in nested JSON</header>
+<main>
+<h1>Store tills</h1>
+<p id="access" role="status">Loading</p>
+<ul id="lines"></ul>
+<form id="login" method="post">
+<h2>Sign in to this system</h2>
+<label>Username <input id="username" autocomplete="username" required placeholder="tills.manager"></label>
+<label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button>
+<p id="message" role="status"></p>
+</form>
+</main>
+<footer>Demo system for a made-up company. All data is sample data.</footer>
+</body>
+</html>

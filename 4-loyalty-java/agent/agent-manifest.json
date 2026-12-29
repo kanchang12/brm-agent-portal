@@ -1,0 +1,59 @@
+{
+  "brand": "Loyalty System",
+  "networks": [
+    {
+      "name": "loyalty_app_project",
+      "front_man": "loyalty_app_agent",
+      "hocon": "./loyalty_app_project.network.json",
+      "description": "Answers questions about the Loyalty app project. Anyone gets the public line. Restricted lines need a sign-in this system accepts.",
+      "tags": [
+        "project-status"
+      ],
+      "sample_queries": [
+        "What is the state of the Loyalty app project?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "__BASE__"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This network contacts only its own system."
+  },
+  "theme": {
+    "primary": "#1b6b45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "loyalty_app_project",
+        "front_man": "loyalty_app_agent",
+        "aliases": [
+          "loyalty_app_project",
+          "loyalty_app_agent"
+        ],
+        "url": "loyalty_app_project"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

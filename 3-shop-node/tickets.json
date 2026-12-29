@@ -1,0 +1,5 @@
+[
+  { "key": "SHOP-1", "type": "Status", "level": 0, "summary": "The new checkout page is in customer testing." },
+  { "key": "SHOP-2", "type": "Budget", "level": 1, "summary": "£950,000 approved, £1,020,000 forecast.", "approved": 950000, "forecast": 1020000 },
+  { "key": "SHOP-3", "type": "Risk", "level": 1, "summary": "Launch is set for 9 February 2027 and needs the live stock feed from the new warehouse." }
+]

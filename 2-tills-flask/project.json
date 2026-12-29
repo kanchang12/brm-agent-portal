@@ -1,0 +1,16 @@
+{
+  "programme": {
+    "name": "Store tills",
+    "people_with_full_access": ["boss", "tills.manager"],
+    "open": {
+      "Status": { "note": "New tills are running in 40 of 120 stores." }
+    },
+    "closed": {
+      "Budget": {
+        "note": "£800,000 approved, £760,000 forecast.",
+        "money": { "approved": 800000, "forecast": 760000 }
+      },
+      "Risk": { "note": "The card payment certificate ends on 15 March 2027 and nobody has booked the renewal." }
+    }
+  }
+}

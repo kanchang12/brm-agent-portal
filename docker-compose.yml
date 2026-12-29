@@ -1,0 +1,18 @@
+# Runs all five sites on your own computer: docker compose up --build
+# Then open http://localhost:8105
+x-login: &login
+  LOGIN_SECRET: only-for-your-own-computer
+services:
+  warehouse: { build: ./1-warehouse-php, ports: ["8101:8000"], environment: *login }
+  tills: { build: ./2-tills-flask, ports: ["8102:8000"], environment: *login }
+  shop: { build: ./3-shop-node, ports: ["8103:8000"], environment: *login }
+  loyalty: { build: ./4-loyalty-java, ports: ["8104:8000"], environment: *login }
+  portal:
+    build: ./5-portal
+    ports: ["8105:8000"]
+    environment:
+      <<: *login
+      WAREHOUSE_URL: http://localhost:8101
+      TILLS_URL: http://localhost:8102
+      SHOP_URL: http://localhost:8103
+      LOYALTY_URL: http://localhost:8104
